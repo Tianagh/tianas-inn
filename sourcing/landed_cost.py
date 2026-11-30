@@ -176,7 +176,7 @@ def calculate_landed_cost():
 
     total_landed_cost_ghs = (
         total_cost_cny * exchange_rate
-    ) + expenses_ghs + shippment_shipping
+    ) + expenses_ghs + shipment_shipping
 
     landed_cost_per_item = total_landed_cost_ghs / quantity
 
