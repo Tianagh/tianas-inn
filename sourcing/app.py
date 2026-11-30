@@ -1,0 +1,109 @@
+from flask import Flask, jsonify, send_from_directory, request
+from import_1688 import import_selected_product
+from flask_cors import CORS
+from products import load_products, load_data
+from importlib import import_module
+from pathlib import Path
+
+# Load the existing 1688 search function
+search_1688 = import_module("1688_api").search_1688
+
+app = Flask(
+    __name__,
+    static_folder=str(Path(__file__).resolve().parent.parent / "website"),
+    static_url_path=""
+)
+
+CORS(app)
+
+
+# Website homepage
+@app.route("/")
+def home():
+    return send_from_directory(app.static_folder, "index.html")
+
+
+# Existing website pages and files
+@app.route("/<path:filename>")
+def website_files(filename):
+    return send_from_directory(app.static_folder, filename)
+
+
+# Load products from the sourcing system
+@app.route("/api/products", methods=["GET"])
+def get_products():
+    data = load_data()
+
+    products = data.get("products", [])
+    suppliers = data.get("suppliers", [])
+
+    enriched_products = []
+
+    for product in products:
+        product_with_suppliers = product.copy()
+
+        product_suppliers = [
+            supplier.copy()
+            for supplier in suppliers
+            if supplier["product_id"] == product["id"]
+        ]
+
+        product_with_suppliers["suppliers"] = product_suppliers
+
+        enriched_products.append(product_with_suppliers)
+
+    return jsonify(enriched_products)
+
+
+# Search for products on 1688
+@app.route("/api/search-1688", methods=["POST"])
+def search_1688_products():
+    data = request.get_json(silent=True) or {}
+    keyword = data.get("keyword", "").strip()
+
+    if not keyword:
+        return jsonify({"error": "Please enter a search keyword."}), 400
+
+    products = search_1688(keyword)
+
+    return jsonify(products)
+    
+# Import a selected 1688 product into the sourcing catalogue
+@app.route("/api/import-1688", methods=["POST"])
+def import_1688_product():
+    data = request.get_json(silent=True) or {}
+
+    product = data.get("product")
+    category = data.get("category", "")
+    selling_price = data.get("selling_price_ghs")
+
+    if not isinstance(product, dict):
+        return jsonify({
+            "success": False,
+            "message": "Invalid product information."
+        }), 400
+
+    if not category.strip():
+        return jsonify({
+            "success": False,
+            "message": "Product category is required."
+        }), 400
+
+    if selling_price is None:
+        return jsonify({
+            "success": False,
+            "message": "Selling price in GHS is required."
+        }), 400
+
+    result = import_selected_product(
+        product,
+        category,
+        selling_price
+    )
+
+    status_code = 201 if result["success"] else 409
+
+    return jsonify(result), status_code
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)

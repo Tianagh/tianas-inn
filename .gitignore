@@ -1,0 +1,26 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.bak
+
+# Node.js
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~
+
+# Private sourcing and business data
+sourcing/data/*.json
+!sourcing/data/products.json
+*.search-backup
+sourcing/1688_catalogue.html

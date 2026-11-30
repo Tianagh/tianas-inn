@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Products | Tiana's Inn</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <h2>TIANA'S INN</h2>
+            <p class="admin-label">ADMIN PANEL</p>
+
+            <nav>
+                <a href="admin.html">Dashboard</a>
+                <a href="admin-products.html" class="active">Products</a>
+                <a href="admin-orders.html">Orders</a>
+                <a href="admin-customers.html">Customers</a>
+            </nav>
+
+            <a href="index.html" class="back-to-store">
+                View Store
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+
+                <div>
+                    <h1>Product Management</h1>
+                    <p>Manage your store inventory and product approvals.</p>
+                </div>
+
+                <span>Administrator</span>
+
+            </header>
+
+
+            <!-- CATEGORY MANAGEMENT -->
+            <section class="admin-section">
+
+                <h2>Manage Categories</h2>
+
+                <p>Add and manage the categories available in your store.</p>
+
+                <form id="add-category-form">
+
+                    <div class="admin-form-group">
+
+                        <label for="category-name">
+                            Category Name
+                        </label>
+
+                        <input type="text" id="category-name" placeholder="e.g. Accessories" required>
+
+                    </div>
+
+                    <button type="submit" class="admin-submit-button">
+                        ADD CATEGORY
+                    </button>
+
+                </form>
+
+                <div id="category-list"></div>
+
+            </section>
+
+
+            <!-- PRODUCT STATISTICS -->
+            <section class="dashboard-cards">
+
+                <article class="dashboard-card">
+                    <h3>Total Products</h3>
+                    <p id="total-products">0</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Approved</h3>
+                    <p id="approved-products">0</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Pending</h3>
+                    <p id="pending-products">0</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Rejected</h3>
+                    <p id="rejected-products">0</p>
+                </article>
+
+            </section>
+
+
+            <!-- PRODUCT MANAGEMENT -->
+            <section class="admin-section">
+
+                <h2>Add New Product</h2>
+
+                <p id="form-mode-message">
+                    Enter the details of the product you want to add.
+                </p>
+
+                <form id="add-product-form">
+
+                    <div class="admin-form-group">
+
+                        <label for="product-name">
+                            Product Name
+                        </label>
+
+                        <input type="text" id="product-name" placeholder="e.g. Premium Polo Shirt" required>
+
+                    </div>
+
+
+                    <div class="admin-form-group">
+
+                        <label for="product-category">
+                            Category
+                        </label>
+
+                        <select id="product-category" required>
+
+                            <option value="">
+                                Select a category
+                            </option>
+
+                            <option value="SHIRTS">Shirts</option>
+                            <option value="T-SHIRTS">T-Shirts</option>
+                            <option value="TROUSERS">Trousers</option>
+                            <option value="SHOES">Shoes</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="admin-form-group">
+
+                        <label for="product-price">
+                            Price (GH₵)
+                        </label>
+
+                        <input type="number" id="product-price" placeholder="e.g. 250" min="1" step="0.01" required>
+
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="product-stock">Stock Quantity</label>
+                        <input type="number" id="product-stock" min="0" step="1" placeholder="Enter available quantity"
+                            required>
+                    </div>
+
+
+                    <div class="admin-form-group">
+
+                        <label for="product-image">
+                            Product Image Path
+                        </label>
+
+                        <input type="text" id="product-image" placeholder="e.g. images/polo-shirt.jpeg" required>
+
+                    </div>
+
+
+                    <div class="admin-form-group">
+
+                        <label>
+                            <input type="checkbox" id="product-featured">
+                            Display as a featured product
+                        </label>
+
+                    </div>
+
+                    <div class="admin-form-group">
+
+                        <label>
+                            <input type="checkbox" id="product-is-new">
+                            Mark as a new arrival
+                        </label>
+
+                    </div>
+
+
+                    <button type="submit" class="admin-submit-button">
+                        ADD PRODUCT
+                    </button>
+
+                </form>
+
+
+                <!-- PRODUCT INVENTORY -->
+                <div class="admin-section">
+
+                    <h2>Product Inventory</h2>
+
+                    <p>
+                        Review and manage products submitted to your store.
+                    </p>
+
+
+                    <!-- STATUS FILTER -->
+                    <div class="admin-form-group">
+
+                        <label for="product-status-filter">
+                            Filter Products
+                        </label>
+
+                        <select id="product-status-filter">
+
+                            <option value="all">All Products</option>
+                            <option value="approved">Approved</option>
+                            <option value="pending">Pending</option>
+                            <option value="rejected">Rejected</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PRODUCT SEARCH -->
+                    <div class="product-search-container">
+
+                        <input type="search" id="product-search" placeholder="Search products by name...">
+
+                    </div>
+
+                    <!-- SEARCH 1688 PRODUCTS -->
+                    <div class="admin-section">
+
+                        <h2>Search 1688 Products</h2>
+
+                        <p>
+                            Find new men's fashion products directly from 1688.
+                        </p>
+
+                        <div class="product-search-container">
+                            <input
+                                type="search"
+                                id="1688-search-keyword"
+                                placeholder="Search products, e.g. men's polo shirt"
+                            >
+
+                            <button type="button" id="search-1688-button">
+                                SEARCH 1688
+                            </button>
+                        </div>
+
+                        <div id="1688-search-results">
+                            <p>Enter a keyword to search for products.</p>
+                        </div>
+
+                    </div>
+
+                    <!-- 1688 SOURCED PRODUCTS -->
+                    <div class="admin-section">
+
+                        <h2>1688 Sourced Products</h2>
+
+                        <p>
+                            Retrieve products from your sourcing system
+                            and add them to your store for review.
+                        </p>
+
+                        <button type="button" id="load-sourcing-products">
+                            LOAD SOURCED PRODUCTS
+                        </button>
+
+                        <div id="sourcing-products-list">
+                             <p>Click the button to load sourced products.</p>
+                        </div>
+
+                    </div>
+
+                    <!-- PRODUCT LIST -->
+                    <div id="product-list">
+
+                        <p>Loading products...</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- INVENTORY STATISTICS -->
+            <section class="dashboard-cards">
+
+                <article class="dashboard-card">
+                    <h3>Total Units in Stock</h3>
+                    <p id="total-stock-units">0</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Low Stock Products</h3>
+                    <p id="low-stock-products">0</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Out of Stock Products</h3>
+                    <p id="out-of-stock-products">0</p>
+                </article>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- TYPESCRIPT COMPILED JAVASCRIPT -->
+    <script type="module" src="./dist/admin-products.js"></script>
+
+</body>
+
+</html>

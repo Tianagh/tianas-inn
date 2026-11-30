@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Tiana's Inn</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <h2>TIANA'S INN</h2>
+            <p class="admin-label">ADMIN PANEL</p>
+
+            <nav>
+                <a href="admin.html" class="active">Dashboard</a>
+                <a href="admin-products.html">Products</a>
+                <a href="admin-orders.html">Orders</a>
+                <a href="admin-customers.html">Customers</a>
+            </nav>
+
+            <a href="index.html" class="back-to-store">
+                View Store
+            </a>
+
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your store management panel.</p>
+                </div>
+
+                <span>Administrator</span>
+            </header>
+
+            <!-- Overview Cards -->
+
+            <section class="dashboard-cards">
+
+                <article class="dashboard-card">
+                    <h3>Total Products</h3>
+                    <p id="dashboard-total-products">0</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Pending Products</h3>
+                    <p id="dashboard-pending-products">0</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Total Orders</h3>
+                    <p id="dashboard-total-orders">0</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Total Customers</h3>
+                    <p id="dashboard-total-customers">0</p>
+                </article>
+
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="admin-section">
+
+                <h2>Recent Activity</h2>
+
+                <div id="recent-activity">
+                    <p>No recent activity yet.</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="./dist/admin.js"></script>
+
+</body>
+
+</html>

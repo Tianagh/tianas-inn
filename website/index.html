@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Tiana's Inn | Men's Fashion</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <header class="navbar">
+
+    <a href="index.html" class="logo">
+      TIANA'S INN
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="new-arrivals.html">New Arrivals</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="shop.html" aria-label="Search">⌕</a>
+      <a href="#" aria-label="Wishlist">♡</a>
+      <a href="cart.html" aria-label="Shopping cart">
+        🛒 <span id="cart-count">0</span>
+      </a>
+      <a href="#" aria-label="Account">♙</a>
+    </div>
+
+  </header>
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <p class="hero-label">MEN'S COLLECTION</p>
+
+      <h1>
+        ELEVATE YOUR<br>
+        EVERYDAY STYLE
+      </h1>
+
+      <p class="hero-text">
+        Modern men's fashion designed for confidence,
+        comfort and effortless style.
+      </p>
+
+      <a href="shop.html" class="hero-button">
+        SHOP MEN'S WEAR
+      </a>
+
+    </div>
+    <div class="hero-image">
+      <img src="images/hero-model.jpeg" alt="Men's fashion collection">
+    </div>
+  </section>
+
+  <section class="categories" id="shop">
+
+    <div class="section-heading">
+      <p class="section-label">EXPLORE OUR COLLECTION</p>
+
+      <h2>SHOP BY CATEGORY</h2>
+    </div>
+
+    <div class="category-grid">
+
+      <a href="shop.html" class="category-card">
+        <div class="category-image">
+          <img src="images/dress-shirt.jpg" alt="Men's shirts">
+        </div>
+        <h3>Shirts</h3>
+      </a>
+
+      <a href="shop.html" class="category-card">
+        <div class="category-image">
+          <img src="images/shirt.jpeg" alt="Men's t-shirts">
+        </div>
+        <h3>T-Shirts</h3>
+      </a>
+
+      <a href="shop.html" class="category-card">
+        <div class="category-image">
+          <img src="images/pants.jpg" alt="Men's trousers">
+        </div>
+        <h3>Trousers</h3>
+      </a>
+
+      <a href="shop.html" class="category-card">
+        <div class="category-image">
+          <img src="images/shoe.jpg" alt="Men's shoes">
+        </div>
+        <h3>Shoes</h3>
+      </a>
+
+    </div>
+
+  </section>
+
+  <section class="featured-products" id="new-arrivals">
+
+    <div class="section-heading">
+      <p class="section-label">HANDPICKED FOR YOU</p>
+      <h2>FEATURED PRODUCTS</h2>
+      <p id="cart-message" aria-live="polite"></p>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+
+      <!-- Product 1 -->
+      <article class="product-card">
+
+        <div class="product-image">
+          <img src="images/Top.jpeg" alt="Classic Polo Shirt">
+
+          <button class="wishlist-button" aria-label="Add Classic Polo Shirt to wishlist">
+            ♡
+          </button>
+        </div>
+
+        <div class="product-info">
+          <p class="product-category">SHIRTS</p>
+          <h3>Classic Polo Shirt</h3>
+          <p class="product-price">GH₵180.00</p>
+
+          <button class="add-to-cart">ADD TO CART</button>
+        </div>
+
+      </article>
+
+      <!-- Product 2 -->
+      <article class="product-card">
+
+        <div class="product-image">
+          <img src="images/simpleLux.jpeg" alt="Premium Casual Shirt">
+
+          <button class="wishlist-button" aria-label="Add Premium Casual Shirt to wishlist">
+            ♡
+          </button>
+        </div>
+
+        <div class="product-info">
+          <p class="product-category">SHIRTS</p>
+          <h3>Premium Casual Shirt</h3>
+          <p class="product-price">GH₵250.00</p>
+
+          <button class="add-to-cart">ADD TO CART</button>
+        </div>
+
+      </article>
+
+      <!-- Product 3 -->
+      <article class="product-card">
+
+        <div class="product-image">
+          <img src="images/Top(cotton).jpeg" alt="Essential T-Shirt">
+
+          <button class="wishlist-button" aria-label="Add Essential T-Shirt to wishlist">
+            ♡
+          </button>
+        </div>
+
+        <div class="product-info">
+          <p class="product-category">T-SHIRTS</p>
+          <h3>Essential T-Shirt</h3>
+          <p class="product-price">GH₵150.00</p>
+
+          <button class="add-to-cart">ADD TO CART</button>
+        </div>
+
+      </article>
+
+      <!-- Product 4 -->
+      <article class="product-card">
+
+        <div class="product-image">
+          <img src="images/joggers.jpeg" alt="Smart Casual Trousers">
+
+          <button class="wishlist-button" aria-label="Add Smart Casual Trousers to wishlist">
+            ♡
+          </button>
+        </div>
+
+        <div class="product-info">
+          <p class="product-category">TROUSERS</p>
+          <h3>Smart Casual Trousers</h3>
+          <p class="product-price">GH₵300.00</p>
+
+          <button class="add-to-cart">ADD TO CART</button>
+        </div>
+      </article>
+
+    </div>
+
+  </section>
+
+  <script type="module" src="dist/script.js"></script>
+
+
+  <footer class="site-footer">
+
+    <div class="footer-content">
+
+      <div class="footer-brand">
+        <h2>TIANA'S INN</h2>
+        <p>Modern men's fashion. Everyday confidence.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="new-arrivals.html">New Arrivals</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-admin">
+        <h3>Administration</h3>
+        <a href="admin.html">Admin Dashboard</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Tiana's Inn. All rights reserved.</p>
+    </div>
+
+  </footer>
+
+
+</body>
+
+</html>
