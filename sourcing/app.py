@@ -1,7 +1,7 @@
 from flask import Flask, jsonify, send_from_directory, request
 from import_1688 import import_selected_product
 from flask_cors import CORS
-from products import load_products, load_data
+from products import load_products, load_data, save_data
 from importlib import import_module
 from pathlib import Path
 
@@ -104,6 +104,33 @@ def import_1688_product():
     status_code = 201 if result["success"] else 409
 
     return jsonify(result), status_code
+
+
+
+# Permanent shop inventory storage
+@app.route("/api/store-products", methods=["GET"])
+def get_store_products():
+    data = load_data()
+    return jsonify({
+        "products": data.get("store_products", []),
+        "initialized": data.get("store_products_initialized", False)
+    })
+
+
+@app.route("/api/store-products", methods=["PUT"])
+def save_store_products():
+    request_data = request.get_json(silent=True) or {}
+    products = request_data.get("products")
+
+    if not isinstance(products, list):
+        return jsonify({"success": False, "message": "Invalid products data."}), 400
+
+    data = load_data()
+    data["store_products"] = products
+    data["store_products_initialized"] = True
+    save_data(data)
+
+    return jsonify({"success": True, "products": products})
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

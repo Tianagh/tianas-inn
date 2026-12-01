@@ -351,7 +351,7 @@ productForm?.addEventListener("submit", async function (event) {
         existingProduct.featured = featuredInput.checked;
         // Save the New Arrival setting when editing
         existingProduct.isNew = newArrivalInput.checked;
-        saveProducts(products);
+        await saveProducts(products);
         await loadProducts();
         alert("Product updated successfully!");
         resetProductForm();
@@ -373,7 +373,7 @@ productForm?.addEventListener("submit", async function (event) {
             status: "pending"
         };
         products.push(newProduct);
-        saveProducts(products);
+        await saveProducts(products);
         await loadProducts();
         alert("Product added successfully! It is awaiting approval.");
         resetProductForm();
@@ -411,7 +411,7 @@ productList?.addEventListener("click", async function (event) {
         if (!confirmed)
             return;
         const updatedProducts = products.filter(item => item.id !== productId);
-        saveProducts(updatedProducts);
+        await saveProducts(updatedProducts);
         if (editingProductId === productId) {
             resetProductForm();
         }
@@ -426,7 +426,7 @@ productList?.addEventListener("click", async function (event) {
         product.status = action === "approve"
             ? "approved"
             : "rejected";
-        saveProducts(products);
+        await saveProducts(products);
         await loadProducts();
         alert("Product " + product.status + " successfully!");
     }
@@ -518,7 +518,7 @@ categoryList?.addEventListener("click", async (event) => {
             }
         });
         const updatedCategories = categories.map(item => item === category ? formattedName : item);
-        saveProducts(products);
+        await saveProducts(products);
         saveCategories(updatedCategories);
         displayCategories();
         updateCategoryDropdown();
@@ -648,7 +648,7 @@ loadSourcingButton?.addEventListener("click", async function () {
                     stock: 0
                 };
                 products.push(newProduct);
-                saveProducts(products);
+                await saveProducts(products);
                 await loadProducts();
                 importButton.disabled = true;
                 importButton.textContent = "IMPORTED";

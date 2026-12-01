@@ -9,12 +9,33 @@ PRODUCTS_FILE = "data/products.json"
 # ==========================================
 
 def load_data():
-    with open(PRODUCTS_FILE, "r", encoding="utf-8") as file:
+    from pathlib import Path
+
+    data_file = Path(__file__).parent / PRODUCTS_FILE
+
+    if not data_file.exists():
+        data_file.parent.mkdir(parents=True, exist_ok=True)
+        initial_data = {
+            "products": [],
+            "suppliers": [],
+            "expenses": [],
+            "shipments": [],
+            "store_products": [],
+            "store_products_initialized": False
+        }
+        save_data(initial_data)
+
+    with open(data_file, "r", encoding="utf-8") as file:
         return json.load(file)
 
 
 def save_data(data):
-    with open(PRODUCTS_FILE, "w", encoding="utf-8") as file:
+    from pathlib import Path
+
+    data_file = Path(__file__).parent / PRODUCTS_FILE
+    data_file.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(data_file, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=4)
 
 

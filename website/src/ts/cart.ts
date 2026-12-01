@@ -46,11 +46,23 @@ function displayCart(): void {
     // Display each product
     cartItems.forEach(function (item) {
 
+        const matchingProduct = products.find(
+            product => product.id === item.productId
+        );
+
+        // Recover images for older cart entries
+        item.image = item.image || matchingProduct?.image || "";
+
         totalPrice += item.price * item.quantity;
         totalQuantity += item.quantity;
 
         const productElement = document.createElement("div");
         productElement.classList.add("cart-item");
+
+        const image = document.createElement("img");
+        image.src = item.image;
+        image.alt = item.name;
+        image.classList.add("cart-product-image");
 
         const details = document.createElement("div");
 
@@ -133,7 +145,7 @@ function displayCart(): void {
             removeButton
         );
 
-        productElement.appendChild(details);
+        productElement.append(image, details);
         cartItemsContainer.appendChild(productElement);
     });
 
@@ -147,6 +159,20 @@ function displayCart(): void {
 // 5. Load inventory and display the cart
 async function initializeCart(): Promise<void> {
     products = await getProducts();
+
+    // Save recovered images into older cart entries
+    cartItems = cartItems.map(item => {
+        const product = products.find(
+            product => product.id === item.productId
+        );
+
+        return {
+            ...item,
+            image: item.image || product?.image || ""
+        };
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cartItems));
 
     displayCart();
 }

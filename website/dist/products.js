@@ -1,37 +1,51 @@
 const STORAGE_KEY = "tianas_inn_products";
-// Load products from browser storage
-export async function getProducts() {
-    try {
-        const savedProducts = localStorage.getItem(STORAGE_KEY);
-        if (savedProducts) {
-            const products = JSON.parse(savedProducts);
-            const updatedProducts = products.map(product => ({
-                ...product,
-                stock: typeof product.stock === "number" &&
-                    Number.isFinite(product.stock) &&
-                    product.stock >= 0
-                    ? product.stock
-                    : 0
-            }));
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedProducts));
-            return updatedProducts;
-        }
-        // Load the original products for the first time
-        const response = await fetch("./products.json");
-        if (!response.ok) {
-            throw new Error("Could not load products.");
-        }
-        const products = await response.json();
-        // Save the original products in browser storage
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-        return products;
-    }
-    catch (error) {
-        console.error("Error loading products:", error);
-        return [];
-    }
+const API_URL = "/api/store-products";
+function normalizeProducts(products) {
+    return products.map(product => ({
+        ...product,
+        stock: typeof product.stock === "number" &&
+            Number.isFinite(product.stock) &&
+            product.stock >= 0
+            ? product.stock
+            : 0
+    }));
 }
-// Save products to browser storage
-export function saveProducts(products) {
+export async function getProducts() {
+    const response = await fetch(API_URL);
+    if (!response.ok) {
+        throw new Error("Could not load inventory from the server.");
+    }
+    const result = await response.json();
+    if (result.initialized) {
+        return normalizeProducts(result.products);
+    }
+    // One-time migration from the old browser storage.
+    const oldProducts = localStorage.getItem(STORAGE_KEY);
+    let products;
+    if (oldProducts) {
+        products = normalizeProducts(JSON.parse(oldProducts));
+    }
+    else {
+        const seedResponse = await fetch("./products.json");
+        if (!seedResponse.ok) {
+            throw new Error("Could not load the starter products.");
+        }
+        products = normalizeProducts(await seedResponse.json());
+    }
+    await saveProducts(products);
+    return products;
+}
+export async function saveProducts(products) {
+    const response = await fetch(API_URL, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ products: normalizeProducts(products) })
+    });
+    if (!response.ok) {
+        throw new Error("Could not save inventory to the server.");
+    }
+    // Keep a browser copy as a temporary fallback.
     localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
 }

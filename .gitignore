@@ -21,6 +21,9 @@ node_modules/
 
 # Private sourcing and business data
 sourcing/data/*.json
-!sourcing/data/products.json
 *.search-backup
 sourcing/1688_catalogue.html
+
+# Local backup files
+website/src/ts_backup_before_backend/
+*.backup

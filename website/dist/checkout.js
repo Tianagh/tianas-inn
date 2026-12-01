@@ -118,7 +118,7 @@ if (checkoutForm) {
             }
         }
         // Save the updated inventory
-        saveProducts(products);
+        await saveProducts(products);
         // ------------------------------------
         // PREPARE CUSTOMER INFORMATION
         // ------------------------------------

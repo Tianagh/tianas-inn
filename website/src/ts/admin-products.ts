@@ -567,7 +567,7 @@ productForm?.addEventListener("submit", async function (event) {
         // Save the New Arrival setting when editing
         existingProduct.isNew = newArrivalInput.checked;
 
-        saveProducts(products);
+        await saveProducts(products);
 
         await loadProducts();
 
@@ -597,7 +597,7 @@ productForm?.addEventListener("submit", async function (event) {
 
         products.push(newProduct);
 
-        saveProducts(products);
+        await saveProducts(products);
 
         await loadProducts();
 
@@ -657,7 +657,7 @@ productList?.addEventListener("click", async function (event) {
             item => item.id !== productId
         );
 
-        saveProducts(updatedProducts);
+        await saveProducts(updatedProducts);
 
         if (editingProductId === productId) {
             resetProductForm();
@@ -680,7 +680,7 @@ productList?.addEventListener("click", async function (event) {
             ? "approved"
             : "rejected";
 
-        saveProducts(products);
+        await saveProducts(products);
 
         await loadProducts();
 
@@ -816,7 +816,7 @@ categoryList?.addEventListener("click", async (event) => {
             item === category ? formattedName : item
         );
 
-        saveProducts(products);
+        await saveProducts(products);
         saveCategories(updatedCategories);
 
         displayCategories();
@@ -1033,7 +1033,7 @@ loadSourcingButton?.addEventListener("click", async function () {
                 };
 
                 products.push(newProduct);
-                saveProducts(products);
+                await saveProducts(products);
 
                 await loadProducts();
 

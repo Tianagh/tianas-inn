@@ -1699,3 +1699,13 @@ body {
         height: 210px !important;
     }
 }
+
+/* Cart product image */
+.cart-product-image {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    border-radius: 8px;
+}
