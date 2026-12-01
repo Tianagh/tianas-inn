@@ -16,6 +16,7 @@ const categoryInput = document.querySelector("#product-category");
 const priceInput = document.querySelector("#product-price");
 const stockInput = document.querySelector("#product-stock");
 const imageInput = document.querySelector("#product-image");
+const imageFileInput = document.querySelector("#product-image-file");
 const featuredInput = document.querySelector("#product-featured");
 const newArrivalInput = document.querySelector("#product-is-new");
 const submitButton = productForm?.querySelector(".admin-submit-button");
@@ -275,6 +276,7 @@ function startEditingProduct(product) {
         !priceInput ||
         !stockInput ||
         !imageInput ||
+        !imageFileInput ||
         !featuredInput ||
         !newArrivalInput) {
         alert("Could not find all product form fields.");
@@ -323,15 +325,39 @@ productForm?.addEventListener("submit", async function (event) {
     const name = nameInput.value.trim();
     const price = Number(priceInput.value);
     const stock = Number(stockInput.value);
-    const image = imageInput.value.trim();
+    let image = imageInput.value.trim();
+    const imageFile = imageFileInput?.files?.[0];
     if (!name ||
         !categoryInput.value ||
-        !image ||
         !Number.isFinite(price) ||
         price <= 0 ||
         !Number.isInteger(stock) ||
         stock < 0) {
         alert("Please enter valid product details and a whole-number stock quantity of zero or more.");
+        return;
+    }
+    if (imageFile) {
+        try {
+            const formData = new FormData();
+            formData.append("image", imageFile);
+            const response = await fetch("/api/upload-image", {
+                method: "POST",
+                body: formData
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success || !result.image) {
+                alert(result.message || "Image upload failed.");
+                return;
+            }
+            image = result.image;
+        }
+        catch {
+            alert("Could not upload the image. Please check your connection and try again.");
+            return;
+        }
+    }
+    if (!image) {
+        alert("Please enter an image URL or choose an image file.");
         return;
     }
     const products = await getProducts();

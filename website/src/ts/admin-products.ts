@@ -61,6 +61,9 @@ const stockInput = document.querySelector<HTMLInputElement>(
 const imageInput = document.querySelector<HTMLInputElement>(
     "#product-image"
 );
+const imageFileInput = document.querySelector<HTMLInputElement>(
+    "#product-image-file"
+);
 
 const featuredInput = document.querySelector<HTMLInputElement>(
     "#product-featured"
@@ -462,6 +465,7 @@ function startEditingProduct(product: Product): void {
         !priceInput ||
         !stockInput ||
         !imageInput ||
+        !imageFileInput ||
         !featuredInput ||
         !newArrivalInput
     ) {
@@ -525,12 +529,12 @@ productForm?.addEventListener("submit", async function (event) {
     const name = nameInput.value.trim();
     const price = Number(priceInput.value);
     const stock = Number(stockInput.value);
-    const image = imageInput.value.trim();
+    let image = imageInput.value.trim();
+    const imageFile = imageFileInput?.files?.[0];
 
     if (
         !name ||
         !categoryInput.value ||
-        !image ||
         !Number.isFinite(price) ||
         price <= 0 ||
         !Number.isInteger(stock) ||
@@ -539,6 +543,39 @@ productForm?.addEventListener("submit", async function (event) {
         alert(
             "Please enter valid product details and a whole-number stock quantity of zero or more."
         );
+        return;
+    }
+
+    if (imageFile) {
+        try {
+            const formData = new FormData();
+            formData.append("image", imageFile);
+
+            const response = await fetch("/api/upload-image", {
+                method: "POST",
+                body: formData
+            });
+
+            const result: {
+                success: boolean;
+                image?: string;
+                message?: string;
+            } = await response.json();
+
+            if (!response.ok || !result.success || !result.image) {
+                alert(result.message || "Image upload failed.");
+                return;
+            }
+
+            image = result.image;
+        } catch {
+            alert("Could not upload the image. Please check your connection and try again.");
+            return;
+        }
+    }
+
+    if (!image) {
+        alert("Please enter an image URL or choose an image file.");
         return;
     }
 

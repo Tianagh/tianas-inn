@@ -1,4 +1,6 @@
 from flask import Flask, jsonify, send_from_directory, request
+from werkzeug.utils import secure_filename
+import uuid
 from import_1688 import import_selected_product
 from flask_cors import CORS
 from products import load_products, load_data, save_data
@@ -16,6 +18,42 @@ app = Flask(
 )
 
 CORS(app)
+
+# Persistent image storage
+UPLOAD_FOLDER = Path(os.environ.get(
+    "UPLOAD_FOLDER",
+    str(Path(app.static_folder) / "uploads")
+))
+UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
+app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
+ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+
+
+# Upload product images
+@app.route("/api/upload-image", methods=["POST"])
+def upload_product_image():
+    image = request.files.get("image")
+
+    if not image or not image.filename:
+        return jsonify({"success": False, "message": "No image selected."}), 400
+
+    extension = Path(image.filename).suffix.lower()
+
+    if extension not in ALLOWED_IMAGE_EXTENSIONS:
+        return jsonify({"success": False, "message": "Unsupported image format."}), 400
+
+    filename = secure_filename(uuid.uuid4().hex + extension)
+    image.save(UPLOAD_FOLDER / filename)
+
+    return jsonify({
+        "success": True,
+        "image": f"/uploads/{filename}"
+    })
+
+
+@app.route("/uploads/<path:filename>")
+def uploaded_product_image(filename):
+    return send_from_directory(UPLOAD_FOLDER, filename)
 
 
 # Website homepage
