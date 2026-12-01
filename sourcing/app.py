@@ -4,6 +4,7 @@ from flask_cors import CORS
 from products import load_products, load_data, save_data
 from importlib import import_module
 from pathlib import Path
+import os
 
 # Load the existing 1688 search function
 search_1688 = import_module("1688_api").search_1688
@@ -133,4 +134,4 @@ def save_store_products():
     return jsonify({"success": True, "products": products})
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
